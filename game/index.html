@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox Physics — Stack, Drop, Smash</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2530; font-family: system-ui, sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  #topbar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 6px 12px; background: #232f3d; color: #e8eef4; min-height: 52px;
+  }
+  #topbar h1 { font-size: 17px; margin: 0 8px 0 0; white-space: nowrap; }
+  #topbar .hud { font-size: 13px; color: #b9c6d4; white-space: nowrap; }
+  #topbar .hud b { color: #fff; }
+  #topbar label { font-size: 12px; color: #b9c6d4; display: flex; align-items: center; gap: 4px; }
+  #topbar input[type="range"] { width: 90px; }
+  #topbar select, #topbar button {
+    background: #334155; color: #e8eef4; border: 1px solid #4b5b6e;
+    border-radius: 6px; padding: 5px 9px; font-size: 13px; cursor: pointer;
+  }
+  #topbar button:hover, #topbar select:hover { background: #41546a; }
+  #topbar button.active { background: #2563eb; border-color: #2563eb; }
+  #presets { display: flex; gap: 6px; }
+  #main { display: flex; flex: 1; min-height: 0; }
+  #toolbar {
+    width: 132px; flex: none; background: #232f3d; padding: 10px 8px;
+    display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+  }
+  #toolbar .tool {
+    background: #334155; color: #e8eef4; border: 1px solid #4b5b6e;
+    border-radius: 8px; padding: 9px 6px; font-size: 13px; cursor: pointer; text-align: center;
+  }
+  #toolbar .tool:hover { background: #41546a; }
+  #toolbar .tool.active { background: #2563eb; border-color: #2563eb; font-weight: 700; }
+  #stage { flex: 1; position: relative; min-width: 0; background: #dfe9f5; display: flex; align-items: center; justify-content: center; }
+  #game { display: block; touch-action: none; max-width: 100%; max-height: 100%; background: #dfe9f5; }
+  #banner {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    background: #16a34a; color: #fff; font-weight: 700; font-size: 16px;
+    padding: 10px 22px; border-radius: 999px; box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s; white-space: nowrap;
+  }
+  #banner.show { opacity: 1; }
+  #statusbar {
+    background: #232f3d; color: #b9c6d4; font-size: 13px; padding: 7px 14px;
+    display: flex; gap: 18px; align-items: center; min-height: 34px;
+  }
+  #status { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #hud-challenge { color: #fbbf24; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <h1>🧪 Sandbox Physics</h1>
+    <span class="hud">Bodies <b id="hud-bodies">0</b></span>
+    <span class="hud">Sand <b id="hud-sand">0</b></span>
+    <span class="hud"><b id="hud-fps">60</b> fps</span>
+    <span class="hud">Gravity <b id="hud-gravity">1.00×</b></span>
+    <label>Gravity <input id="gravity" type="range" min="-1" max="2" step="0.05" value="1"></label>
+    <label>Wind <input id="wind" type="range" min="-300" max="300" step="10" value="0"></label>
+    <label>Challenge
+      <select id="challenge"></select>
+    </label>
+    <span id="presets"></span>
+    <button id="btn-save" title="Save this scene in the browser">Save</button>
+    <button id="btn-load" title="Load the saved scene">Load</button>
+    <button id="btn-undo" title="Undo (U)">Undo</button>
+    <button id="btn-clear" title="Clear everything (C)">Clear</button>
+    <button id="btn-pause" title="Pause / resume (Space)">Pause</button>
+    <button id="btn-step" title="Advance one frame while paused">Step</button>
+    <button id="btn-slow" title="Slow motion">Slow-mo</button>
+    <button id="btn-sound">Sound: On</button>
+  </div>
+  <div id="main">
+    <div id="toolbar"></div>
+    <div id="stage">
+      <canvas id="game" width="1280" height="800" aria-label="Physics sandbox: spawn shapes, stack towers, knock castles down"></canvas>
+      <div id="banner" role="status"></div>
+    </div>
+  </div>
+  <div id="statusbar">
+    <span id="status">Loading…</span>
+    <span id="hud-challenge"></span>
+  </div>
+</div>
+<p id="sr-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
